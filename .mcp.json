@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "dotnet-ai-api": {
+      "type": "stdio",
+      "command": "D:\\Agentic_AI\\DotNetAI-MCP-Publish\\DotNetAI.MCP.exe",
+      "args": []
+    }
+  }
+}

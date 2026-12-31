@@ -1,23 +1,24 @@
-var builder = WebApplication.CreateBuilder(args);
+using DotNetAI.MCP.Tools;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
-// Add services to the container.
+var builder = Host.CreateApplicationBuilder(args);
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole(options => options.LogToStandardErrorThreshold = LogLevel.Trace);
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+// HttpClient → calls DotNetAI.Api for the RAG tool
+builder.Services.AddHttpClient("DotNetAI", client =>
 {
-    app.MapOpenApi();
-}
+    client.BaseAddress = new Uri("https://localhost:44353");
+});
 
-app.UseHttpsRedirection();
+// Register MCP server + all tools
+builder.Services
+    .AddMcpServer()
+    .WithStdioServerTransport()
+    .WithTools<WeatherTools>()
+    .WithTools<StockTools>()
+    .WithTools<RagTools>();
 
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
+await builder.Build().RunAsync();
