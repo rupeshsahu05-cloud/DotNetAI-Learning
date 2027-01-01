@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="AISetupDemo/AISetupDemo.csproj" />
   <Project Path="DotNetAI.API/DotNetAI.API.csproj" />
+  <Project Path="DotNetAI.MCP/DotNetAI.MCP.csproj" />
 </Solution>
